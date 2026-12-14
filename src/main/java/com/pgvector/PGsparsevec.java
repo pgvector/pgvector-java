@@ -151,15 +151,19 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             String[] sp = s.split("/", 2);
             String[] elements = sp[0].substring(1, sp[0].length() - 1).split(",");
 
-            dimensions = Integer.parseInt(sp[1]);
-            indices = new int[elements.length];
-            values = new float[elements.length];
+            int dimensions = Integer.parseInt(sp[1]);
+            int[] indices = new int[elements.length];
+            float[] values = new float[elements.length];
 
             for (int i = 0; i < elements.length; i++) {
                 String[] ep = elements[i].split(":", 2);
                 indices[i] = Integer.parseInt(ep[0]) - 1;
                 values[i] = Float.parseFloat(ep[1]);
             }
+
+            this.dimensions = dimensions;
+            this.indices = indices;
+            this.values = values;
         }
     }
 

@@ -68,11 +68,13 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
         if (s == null) {
             data = null;
         } else {
-            length = s.length();
-            data = new byte[(length + 7) / 8];
+            int length = s.length();
+            byte[] data = new byte[(length + 7) / 8];
             for (int i = 0; i < length; i++) {
                 data[i / 8] |= (s.charAt(i) != '0' ? 1 : 0) << (7 - (i % 8));
             }
+            this.length = length;
+            this.data = data;
         }
     }
 

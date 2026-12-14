@@ -1,3 +1,7 @@
+## 0.1.7 (unreleased)
+
+- Fixed possible partial updates with `setValue` methods
+
 ## 0.1.6 (2024-07-17)
 
 - Added `byte[]` constructor to `PGbit`

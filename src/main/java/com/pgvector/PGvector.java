@@ -72,10 +72,11 @@ public class PGvector extends PGobject implements PGBinaryObject, Serializable, 
             vec = null;
         } else {
             String[] sp = s.substring(1, s.length() - 1).split(",");
-            vec = new float[sp.length];
+            float[] vec = new float[sp.length];
             for (int i = 0; i < sp.length; i++) {
                 vec[i] = Float.parseFloat(sp[i]);
             }
+            this.vec = vec;
         }
     }
 
