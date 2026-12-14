@@ -66,6 +66,7 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      */
     public void setValue(String s) throws SQLException {
         if (s == null) {
+            length = 0;
             data = null;
         } else {
             int length = s.length();
