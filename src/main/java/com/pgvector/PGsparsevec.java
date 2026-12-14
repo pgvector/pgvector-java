@@ -90,7 +90,6 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
                 }
                 i++;
             }
-
         }
     }
 
