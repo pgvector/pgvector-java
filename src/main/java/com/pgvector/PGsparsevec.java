@@ -142,7 +142,9 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      */
     public void setValue(String s) throws SQLException {
         if (s == null) {
+            dimensions = 0;
             indices = null;
+            values = null;
         } else {
             String[] sp = s.split("/", 2);
             String[] elements = sp[0].substring(1, sp[0].length() - 1).split(",");
