@@ -66,7 +66,9 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
     public <T extends Number> PGsparsevec(List<T> v) {
         this();
         if (Objects.isNull(v)) {
+            dimensions = 0;
             indices = null;
+            values = null;
         } else {
             int nnz = 0;
             for (T f : v) {
