@@ -204,7 +204,7 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      * Sets the value from a binary representation of a sparse vector.
      */
     public void setByteValue(byte[] value, int offset) throws SQLException {
-        dimensions = ByteConverter.int4(value, offset);
+        int dimensions = ByteConverter.int4(value, offset);
         int nnz = ByteConverter.int4(value, offset + 4);
 
         int unused = ByteConverter.int4(value, offset + 8);
@@ -212,15 +212,19 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             throw new SQLException("expected unused to be 0");
         }
 
-        indices = new int[nnz];
+        int[] indices = new int[nnz];
         for (int i = 0; i < nnz; i++) {
             indices[i] = ByteConverter.int4(value, offset + 12 + i * 4);
         }
 
-        values = new float[nnz];
+        float[] values = new float[nnz];
         for (int i = 0; i < nnz; i++) {
             values[i] = ByteConverter.float4(value, offset + 12 + nnz * 4 + i * 4);
         }
+
+        this.dimensions = dimensions;
+        this.indices = indices;
+        this.values = values;
     }
 
     /**

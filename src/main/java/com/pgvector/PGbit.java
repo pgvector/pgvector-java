@@ -105,11 +105,13 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      * Sets the value from a binary representation of a bit string.
      */
     public void setByteValue(byte[] value, int offset) throws SQLException {
-        length = ByteConverter.int4(value, offset);
-        data = new byte[(length + 7) / 8];
+        int length = ByteConverter.int4(value, offset);
+        byte[] data = new byte[(length + 7) / 8];
         for (int i = 0; i < data.length; i++) {
             data[i] = value[offset + 4 + i];
         }
+        this.length = length;
+        this.data = data;
     }
 
     /**

@@ -109,10 +109,11 @@ public class PGvector extends PGobject implements PGBinaryObject, Serializable, 
             throw new SQLException("expected unused to be 0");
         }
 
-        vec = new float[dim];
+        float[] vec = new float[dim];
         for (int i = 0; i < dim; i++) {
             vec[i] = ByteConverter.float4(value, offset + 4 + i * 4);
         }
+        this.vec = vec;
     }
 
     /**
