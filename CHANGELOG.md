@@ -9,7 +9,7 @@
 ## 0.1.5 (2024-06-25)
 
 - Added support for `halfvec`, `bit`, and `sparsevec` types
-- Added `registerTypes` function
+- Added `registerTypes` method
 
 ## 0.1.4 (2023-12-08)
 
