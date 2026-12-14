@@ -104,7 +104,7 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      * @param map map of non-zero elements
      * @param dimensions number of dimensions
      */
-    public <T extends Number> PGsparsevec(Map<Integer, T> map, int dimensions) {
+    public <T extends Number> PGsparsevec(Map<Integer, T> map, int dimensions) throws SQLException {
         this();
 
         ArrayList<Map.Entry<Integer, T>> elements = new ArrayList<Map.Entry<Integer, T>>();
@@ -126,6 +126,8 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
         }
 
         this.dimensions = dimensions;
+
+        validate(this.dimensions, this.indices, this.values, false);
     }
 
     /**
@@ -160,6 +162,8 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
                 indices[i] = Integer.parseInt(ep[0]) - 1;
                 values[i] = Float.parseFloat(ep[1]);
             }
+
+            validate(dimensions, indices, values, true);
 
             this.dimensions = dimensions;
             this.indices = indices;
@@ -221,6 +225,8 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
         for (int i = 0; i < nnz; i++) {
             values[i] = ByteConverter.float4(value, offset + 12 + nnz * 4 + i * 4);
         }
+
+        validate(dimensions, indices, values, true);
 
         this.dimensions = dimensions;
         this.indices = indices;
@@ -290,5 +296,35 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      */
     public float[] getValues() {
         return values;
+    }
+
+    private void validate(int dimensions, int[] indices, float[] values, boolean all) throws SQLException {
+        if (dimensions < 0) {
+            throw new SQLException("negative dimensions");
+        }
+
+        for (int i = 0; i < indices.length; i++) {
+            if (indices[i] < 0 || indices[i] >= dimensions) {
+                throw new SQLException("index out of bounds");
+            }
+        }
+
+        if (all) {
+            for (int i = 0; i < indices.length - 1; i++) {
+                if (indices[i] >= indices[i + 1]) {
+                    if (indices[i] == indices[i + 1]) {
+                        throw new SQLException("duplicate index");
+                    } else {
+                        throw new SQLException("index out of order");
+                    }
+                }
+            }
+
+            for (int i = 0; i < values.length; i++) {
+                if (values[i] == 0) {
+                    throw new SQLException("zero value");
+                }
+            }
+        }
     }
 }

@@ -38,7 +38,7 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testMapConstructor() {
+    void testMapConstructor() throws SQLException {
         Map<Integer, Float> map = new HashMap<Integer, Float>();
         map.put(Integer.valueOf(2), Float.valueOf(2));
         map.put(Integer.valueOf(4), Float.valueOf(3));
