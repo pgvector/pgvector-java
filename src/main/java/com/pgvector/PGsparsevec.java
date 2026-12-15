@@ -104,7 +104,7 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      * @param map map of non-zero elements
      * @param dimensions number of dimensions
      */
-    public <T extends Number> PGsparsevec(Map<Integer, T> map, int dimensions) throws SQLException {
+    public <T extends Number> PGsparsevec(Map<Integer, T> map, int dimensions) {
         this();
 
         ArrayList<Map.Entry<Integer, T>> elements = new ArrayList<Map.Entry<Integer, T>>();
@@ -298,14 +298,14 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
         return values;
     }
 
-    private void validate(int dimensions, int[] indices, float[] values, boolean all) throws SQLException {
+    private void validate(int dimensions, int[] indices, float[] values, boolean all) {
         if (dimensions < 0) {
-            throw new SQLException("negative dimensions");
+            throw new IllegalArgumentException("negative dimensions");
         }
 
         for (int i = 0; i < indices.length; i++) {
             if (indices[i] < 0 || indices[i] >= dimensions) {
-                throw new SQLException("index out of bounds");
+                throw new IllegalArgumentException("index out of bounds");
             }
         }
 
@@ -313,16 +313,16 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             for (int i = 0; i < indices.length - 1; i++) {
                 if (indices[i] >= indices[i + 1]) {
                     if (indices[i] == indices[i + 1]) {
-                        throw new SQLException("duplicate index");
+                        throw new IllegalArgumentException("duplicate index");
                     } else {
-                        throw new SQLException("index out of order");
+                        throw new IllegalArgumentException("index out of order");
                     }
                 }
             }
 
             for (int i = 0; i < values.length; i++) {
                 if (values[i] == 0) {
-                    throw new SQLException("zero value");
+                    throw new IllegalArgumentException("zero value");
                 }
             }
         }
