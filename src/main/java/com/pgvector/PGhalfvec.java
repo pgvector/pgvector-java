@@ -73,6 +73,10 @@ public class PGhalfvec extends PGobject implements Serializable, Cloneable {
         if (s == null) {
             vec = null;
         } else {
+            if (!s.startsWith("[") || !s.endsWith("]")) {
+                throw new SQLException("malformed halfvec literal");
+            }
+
             String[] sp = s.substring(1, s.length() - 1).split(",");
             float[] vec = new float[sp.length];
             for (int i = 0; i < sp.length; i++) {

@@ -1,6 +1,7 @@
 ## 0.2.0 (unreleased)
 
 - Improved validation for `SparseVector`
+- Improved validation for `setValue` methods
 - Fixed possible partial updates with `setValue` and `setByteValue` methods
 
 ## 0.1.6 (2024-07-17)

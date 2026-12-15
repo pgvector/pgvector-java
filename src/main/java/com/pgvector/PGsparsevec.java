@@ -151,6 +151,11 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             values = null;
         } else {
             String[] sp = s.split("/", 2);
+
+            if (sp.length != 2 || !sp[0].startsWith("{") || !sp[0].endsWith("}")) {
+                throw new SQLException("malformed sparsevec literal");
+            }
+
             String[] elements = sp[0].substring(1, sp[0].length() - 1).split(",");
 
             int dimensions = Integer.parseInt(sp[1]);

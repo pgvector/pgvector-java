@@ -71,6 +71,10 @@ public class PGvector extends PGobject implements PGBinaryObject, Serializable, 
         if (s == null) {
             vec = null;
         } else {
+            if (!s.startsWith("[") || !s.endsWith("]")) {
+                throw new SQLException("malformed vector literal");
+            }
+
             String[] sp = s.substring(1, s.length() - 1).split(",");
             float[] vec = new float[sp.length];
             for (int i = 0; i < sp.length; i++) {
