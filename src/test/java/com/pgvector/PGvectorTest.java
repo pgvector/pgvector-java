@@ -29,6 +29,12 @@ public class PGvectorTest {
     }
 
     @Test
+    void testStringConstructorEmptyString() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGvector(""));
+        assertEquals("malformed vector literal", e.getMessage());
+    }
+
+    @Test
     void testStringConstructorOpenBracket() {
         SQLException e = assertThrows(SQLException.class, () -> new PGvector("{]"));
         assertEquals("malformed vector literal", e.getMessage());

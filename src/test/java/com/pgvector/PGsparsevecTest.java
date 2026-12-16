@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PGsparsevecTest {
     @Test
@@ -27,6 +28,12 @@ public class PGsparsevecTest {
     void testStringConstructorZeroElements() throws SQLException {
         PGsparsevec vec = new PGsparsevec("{}/1");
         assertArrayEquals(new float[] {0}, vec.toArray());
+    }
+
+    @Test
+    void testStringConstructorEmptyString() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGsparsevec(""));
+        assertEquals("malformed sparsevec literal", e.getMessage());
     }
 
     @Test

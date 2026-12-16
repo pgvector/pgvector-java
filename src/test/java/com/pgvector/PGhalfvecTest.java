@@ -29,6 +29,12 @@ public class PGhalfvecTest {
     }
 
     @Test
+    void testStringConstructorEmptyString() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec(""));
+        assertEquals("malformed halfvec literal", e.getMessage());
+    }
+
+    @Test
     void testStringConstructorOpenBracket() {
         SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("{]"));
         assertEquals("malformed halfvec literal", e.getMessage());
