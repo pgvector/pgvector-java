@@ -47,6 +47,11 @@ public class PGvectorTest {
     }
 
     @Test
+    void testStringConstructorNonNumber() {
+        assertThrows(NumberFormatException.class, () -> new PGvector("[a]"));
+    }
+
+    @Test
     void testFloatListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGvector vec = new PGvector(Arrays.asList(a));

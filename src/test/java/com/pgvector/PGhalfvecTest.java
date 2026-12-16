@@ -47,6 +47,11 @@ public class PGhalfvecTest {
     }
 
     @Test
+    void testStringConstructorNonNumber() {
+        assertThrows(NumberFormatException.class, () -> new PGhalfvec("[a]"));
+    }
+
+    @Test
     void testFloatListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGhalfvec vec = new PGhalfvec(Arrays.asList(a));

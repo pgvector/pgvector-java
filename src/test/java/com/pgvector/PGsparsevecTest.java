@@ -37,6 +37,12 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testStringConstructorNegativeDimensions() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{}/-1"));
+        assertEquals("negative dimensions", e.getMessage());
+    }
+
+    @Test
     void testFloatListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
@@ -60,6 +66,13 @@ public class PGsparsevecTest {
         PGsparsevec vec = new PGsparsevec(map, 6);
         assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
         assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
+    }
+
+    @Test
+    void testMapConstructorNegativeDimensions() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, -1));
+        assertEquals("negative dimensions", e.getMessage());
     }
 
     @Test
