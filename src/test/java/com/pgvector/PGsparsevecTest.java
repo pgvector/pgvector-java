@@ -24,6 +24,12 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testStringConstructorZeroElements() throws SQLException {
+        PGsparsevec vec = new PGsparsevec("{}/1");
+        assertArrayEquals(new float[] {0}, vec.toArray());
+    }
+
+    @Test
     void testFloatListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
