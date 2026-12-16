@@ -37,6 +37,32 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testStringConstructorNoSeparator() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGsparsevec("{0}/1"));
+        assertEquals("malformed sparsevec literal", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorNoIndex() {
+        assertThrows(NumberFormatException.class, () -> new PGsparsevec("{:1}/1"));
+    }
+
+    @Test
+    void testStringConstructorNoValue() {
+        assertThrows(NumberFormatException.class, () -> new PGsparsevec("{1:}/1"));
+    }
+
+    @Test
+    void testStringConstructorNonNumberIndex() {
+        assertThrows(NumberFormatException.class, () -> new PGsparsevec("{a:1}/1"));
+    }
+
+    @Test
+    void testStringConstructorNonNumberValue() {
+        assertThrows(NumberFormatException.class, () -> new PGsparsevec("{1:a}/1"));
+    }
+
+    @Test
     void testStringConstructorLowIndex() {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{0:1}/1"));
         assertEquals("index out of bounds", e.getMessage());

@@ -176,6 +176,9 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
 
             for (int i = 0; i < elements.length; i++) {
                 String[] ep = elements[i].split(":", 2);
+                if (ep.length != 2) {
+                    throw new SQLException("malformed sparsevec literal");
+                }
                 indices[i] = Integer.parseInt(ep[0]) - 1;
                 values[i] = Float.parseFloat(ep[1]);
             }
