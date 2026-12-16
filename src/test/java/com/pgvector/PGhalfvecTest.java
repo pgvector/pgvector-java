@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PGhalfvecTest {
     @Test
@@ -19,6 +20,24 @@ public class PGhalfvecTest {
     void testStringConstructor() throws SQLException {
         PGhalfvec vec = new PGhalfvec("[1,2,3]");
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
+    }
+
+    @Test
+    void testStringConstructorZeroDimensions() throws SQLException {
+        PGhalfvec vec = new PGhalfvec("[]");
+        assertArrayEquals(new float[] {}, vec.toArray());
+    }
+
+    @Test
+    void testStringConstructorOpenBracket() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("{]"));
+        assertEquals("malformed halfvec literal", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorCloseBracket() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("[}"));
+        assertEquals("malformed halfvec literal", e.getMessage());
     }
 
     @Test
