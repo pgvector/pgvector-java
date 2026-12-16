@@ -37,6 +37,18 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testStringConstructorOpenBrace() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGsparsevec("[1:1}/1"));
+        assertEquals("malformed sparsevec literal", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorCloseBrace() {
+        SQLException e = assertThrows(SQLException.class, () -> new PGsparsevec("{1:1]/1"));
+        assertEquals("malformed sparsevec literal", e.getMessage());
+    }
+
+    @Test
     void testStringConstructorNoSeparator() {
         SQLException e = assertThrows(SQLException.class, () -> new PGsparsevec("{0}/1"));
         assertEquals("malformed sparsevec literal", e.getMessage());

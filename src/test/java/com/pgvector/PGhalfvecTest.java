@@ -36,13 +36,13 @@ public class PGhalfvecTest {
 
     @Test
     void testStringConstructorOpenBracket() {
-        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("{]"));
+        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("{1]"));
         assertEquals("malformed halfvec literal", e.getMessage());
     }
 
     @Test
     void testStringConstructorCloseBracket() {
-        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("[}"));
+        SQLException e = assertThrows(SQLException.class, () -> new PGhalfvec("[1}"));
         assertEquals("malformed halfvec literal", e.getMessage());
     }
 
