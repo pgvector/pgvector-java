@@ -37,9 +37,38 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testStringConstructorLowIndex() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{0:1}/1"));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorHighIndex() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{2:1}/1"));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorDuplicateIndex() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{1:0,1:0}/1"));
+        assertEquals("duplicate index", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorZeroValue() {
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{1:0}/1"));
+        assertEquals("zero value", e.getMessage());
+    }
+
+    @Test
     void testStringConstructorNegativeDimensions() {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec("{}/-1"));
         assertEquals("negative dimensions", e.getMessage());
+    }
+
+    @Test
+    void testStringConstructorNonNumberDimensions() {
+        assertThrows(NumberFormatException.class, () -> new PGsparsevec("{}/a"));
     }
 
     @Test
@@ -69,9 +98,17 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testMapConstructorNegativeIndex() {
+    void testMapConstructorLowIndex() {
         Map<Integer, Float> map = new HashMap<Integer, Float>();
         map.put(Integer.valueOf(-1), Float.valueOf(0));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testMapConstructorHighIndex() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        map.put(Integer.valueOf(1), Float.valueOf(0));
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
         assertEquals("index out of bounds", e.getMessage());
     }
