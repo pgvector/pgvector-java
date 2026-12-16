@@ -69,6 +69,14 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testMapConstructorNegativeIndex() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        map.put(Integer.valueOf(-1), Float.valueOf(0));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
     void testMapConstructorNegativeDimensions() {
         Map<Integer, Float> map = new HashMap<Integer, Float>();
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, -1));

@@ -107,9 +107,20 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
     public <T extends Number> PGsparsevec(Map<Integer, T> map, int dimensions) {
         this();
 
+        if (dimensions < 0) {
+            throw new IllegalArgumentException("negative dimensions");
+        }
+
         ArrayList<Map.Entry<Integer, T>> elements = new ArrayList<Map.Entry<Integer, T>>();
         if (!Objects.isNull(map)) {
             elements.addAll(map.entrySet());
+
+            for (Map.Entry<Integer, T> e : elements) {
+                int index = e.getKey().intValue();
+                if (index < 0 || index >= dimensions) {
+                    throw new IllegalArgumentException("index out of bounds");
+                }
+            }
         }
         elements.removeIf((e) -> e.getValue().floatValue() == 0);
         elements.sort((a, b) -> Integer.compare(a.getKey(), b.getKey()));
@@ -126,8 +137,6 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
         }
 
         this.dimensions = dimensions;
-
-        validate(this.dimensions, this.indices, this.values, false);
     }
 
     /**
@@ -168,7 +177,7 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
                 values[i] = Float.parseFloat(ep[1]);
             }
 
-            validate(dimensions, indices, values, true);
+            validate(dimensions, indices, values);
 
             this.dimensions = dimensions;
             this.indices = indices;
@@ -231,7 +240,7 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             values[i] = ByteConverter.float4(value, offset + 12 + nnz * 4 + i * 4);
         }
 
-        validate(dimensions, indices, values, true);
+        validate(dimensions, indices, values);
 
         this.dimensions = dimensions;
         this.indices = indices;
@@ -303,7 +312,7 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
         return values;
     }
 
-    private void validate(int dimensions, int[] indices, float[] values, boolean all) {
+    private void validate(int dimensions, int[] indices, float[] values) {
         if (dimensions < 0) {
             throw new IllegalArgumentException("negative dimensions");
         }
@@ -314,21 +323,19 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             }
         }
 
-        if (all) {
-            for (int i = 0; i < indices.length - 1; i++) {
-                if (indices[i] >= indices[i + 1]) {
-                    if (indices[i] == indices[i + 1]) {
-                        throw new IllegalArgumentException("duplicate index");
-                    } else {
-                        throw new IllegalArgumentException("index out of order");
-                    }
+        for (int i = 0; i < indices.length - 1; i++) {
+            if (indices[i] >= indices[i + 1]) {
+                if (indices[i] == indices[i + 1]) {
+                    throw new IllegalArgumentException("duplicate index");
+                } else {
+                    throw new IllegalArgumentException("index out of order");
                 }
             }
+        }
 
-            for (int i = 0; i < values.length; i++) {
-                if (values[i] == 0) {
-                    throw new IllegalArgumentException("zero value");
-                }
+        for (int i = 0; i < values.length; i++) {
+            if (values[i] == 0) {
+                throw new IllegalArgumentException("zero value");
             }
         }
     }
