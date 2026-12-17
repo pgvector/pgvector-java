@@ -312,6 +312,25 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testToBytes() {
+        PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
+        byte[] bytes = new byte[40];
+        vec.toBytes(bytes, 4);
+        ByteBuffer buffer = ByteBuffer.allocate(40);
+        buffer.putInt(0);
+        buffer.putInt(6);
+        buffer.putInt(3);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        buffer.putInt(2);
+        buffer.putInt(4);
+        buffer.putFloat(1);
+        buffer.putFloat(2);
+        buffer.putFloat(3);
+        assertArrayEquals(buffer.array(), bytes);
+    }
+
+    @Test
     void testToBytesEmptyBuffer() {
         PGsparsevec vec = new PGsparsevec(new float[] {});
         byte[] bytes = new byte[0];

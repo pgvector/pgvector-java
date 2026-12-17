@@ -114,6 +114,18 @@ public class PGbitTest {
     }
 
     @Test
+    void testToBytes() {
+        PGbit vec = new PGbit(new boolean[] {true, false, true});
+        byte[] bytes = new byte[9];
+        vec.toBytes(bytes, 4);
+        ByteBuffer buffer = ByteBuffer.allocate(9);
+        buffer.putInt(0);
+        buffer.putInt(3);
+        buffer.put((byte) (5 << 5));
+        assertArrayEquals(buffer.array(), bytes);
+    }
+
+    @Test
     void testLength() throws SQLException {
         PGbit vec = new PGbit("101");
         assertEquals(3, vec.length());

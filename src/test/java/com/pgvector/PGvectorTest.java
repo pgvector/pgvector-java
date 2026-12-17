@@ -158,6 +158,21 @@ public class PGvectorTest {
     }
 
     @Test
+    void testToBytes() {
+        PGvector vec = new PGvector(new float[] {1, 2, 3});
+        byte[] bytes = new byte[20];
+        vec.toBytes(bytes, 4);
+        ByteBuffer buffer = ByteBuffer.allocate(20);
+        buffer.putInt(0);
+        buffer.putShort((short) 3);
+        buffer.putShort((short) 0);
+        buffer.putFloat(1);
+        buffer.putFloat(2);
+        buffer.putFloat(3);
+        assertArrayEquals(buffer.array(), bytes);
+    }
+
+    @Test
     void testToBytesHighDimensions() {
         float[] arr = new float[32768];
         PGvector vec = new PGvector(arr);
