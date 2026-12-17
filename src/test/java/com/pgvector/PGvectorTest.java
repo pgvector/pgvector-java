@@ -105,4 +105,34 @@ public class PGvectorTest {
         SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
         assertEquals("expected unused to be 0", e.getMessage());
     }
+
+    @Test
+    void testSetByteValueNoData() {
+        PGvector vec = new PGvector();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 0));
+    }
+
+    @Test
+    void testSetByteValueMissingData() {
+        PGvector vec = new PGvector();
+        ByteBuffer buffer = ByteBuffer.allocate(4);
+        buffer.putShort((short) 1);
+        buffer.putShort((short) 0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 0));
+    }
+
+    @Test
+    void testSetByteValueNegativeOffset() {
+        PGvector vec = new PGvector();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), -1));
+    }
+
+    @Test
+    void testSetByteValueHighOffset() {
+        PGvector vec = new PGvector();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
+    }
 }

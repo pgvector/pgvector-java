@@ -276,4 +276,35 @@ public class PGsparsevecTest {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
         assertEquals("zero value", e.getMessage());
     }
+
+    @Test
+    void testSetByteValueNoData() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 0));
+    }
+
+    @Test
+    void testSetByteValueMissingData() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(1);
+        buffer.putInt(1);
+        buffer.putInt(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 0));
+    }
+
+    @Test
+    void testSetByteValueNegativeOffset() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), -1));
+    }
+
+    @Test
+    void testSetByteValueHighOffset() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
+    }
 }
