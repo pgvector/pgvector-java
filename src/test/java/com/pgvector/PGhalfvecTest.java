@@ -18,14 +18,14 @@ public class PGhalfvecTest {
     }
 
     @Test
-    void testFloatListConstructor() {
+    void testListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGhalfvec vec = new PGhalfvec(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 
     @Test
-    void testDoubleListConstructor() {
+    void testListConstructorDouble() {
         Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
         PGhalfvec vec = new PGhalfvec(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());

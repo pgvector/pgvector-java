@@ -19,14 +19,14 @@ public class PGvectorTest {
     }
 
     @Test
-    void testFloatListConstructor() {
+    void testListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGvector vec = new PGvector(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 
     @Test
-    void testDoubleListConstructor() {
+    void testListConstructorDouble() {
         Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
         PGvector vec = new PGvector(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());

@@ -21,21 +21,21 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testFloatListConstructor() {
+    void testListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 
     @Test
-    void testDoubleListConstructor() {
+    void testListConstructorDouble() {
         Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
         PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 
     @Test
-    void testFloatMapConstructor() {
+    void testMapConstructor() {
         Map<Integer, Float> map = new HashMap<Integer, Float>();
         map.put(Integer.valueOf(2), Float.valueOf(2));
         map.put(Integer.valueOf(4), Float.valueOf(3));
@@ -47,7 +47,7 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testDoubleMapConstructor() {
+    void testMapConstructorDouble() {
         Map<Integer, Double> map = new HashMap<Integer, Double>();
         map.put(Integer.valueOf(2), Double.valueOf(2));
         map.put(Integer.valueOf(4), Double.valueOf(3));
