@@ -261,10 +261,6 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             return;
         }
 
-        if (indices.length > Integer.MAX_VALUE) {
-            throw new RuntimeException("too many elements");
-        }
-
         ByteConverter.int4(bytes, offset, dimensions);
         ByteConverter.int4(bytes, offset + 4, indices.length);
         ByteConverter.int4(bytes, offset + 8, 0);
