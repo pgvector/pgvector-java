@@ -211,4 +211,69 @@ public class PGsparsevecTest {
         SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
         assertEquals("expected unused to be 0", e.getMessage());
     }
+
+    @Test
+    void testSetByteValueNegativeDimensions() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(-1);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative dimensions", e.getMessage());
+    }
+
+    @Test
+    void testSetByteValueLowIndex() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(20);
+        buffer.putInt(1);
+        buffer.putInt(1);
+        buffer.putInt(0);
+        buffer.putInt(-1);
+        buffer.putFloat(0);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testSetByteValueHighIndex() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(20);
+        buffer.putInt(1);
+        buffer.putInt(1);
+        buffer.putInt(0);
+        buffer.putInt(1);
+        buffer.putFloat(0);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testSetByteValueDuplicateIndex() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(28);
+        buffer.putInt(1);
+        buffer.putInt(2);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        buffer.putFloat(1);
+        buffer.putFloat(1);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("duplicate index", e.getMessage());
+    }
+
+    @Test
+    void testSetByteValueZeroValue() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(20);
+        buffer.putInt(1);
+        buffer.putInt(1);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        buffer.putFloat(0);
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("zero value", e.getMessage());
+    }
 }
