@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PGsparsevecTest {
@@ -17,6 +18,55 @@ public class PGsparsevecTest {
     void testArrayConstructor() {
         PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
         assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
+    }
+
+    @Test
+    void testFloatListConstructor() {
+        Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
+        PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
+        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
+    }
+
+    @Test
+    void testDoubleListConstructor() {
+        Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
+        PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
+        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
+    }
+
+    @Test
+    void testMapConstructor() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        map.put(Integer.valueOf(2), Float.valueOf(2));
+        map.put(Integer.valueOf(4), Float.valueOf(3));
+        map.put(Integer.valueOf(0), Float.valueOf(1));
+        map.put(Integer.valueOf(3), Float.valueOf(0));
+        PGsparsevec vec = new PGsparsevec(map, 6);
+        assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
+        assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
+    }
+
+    @Test
+    void testMapConstructorLowIndex() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        map.put(Integer.valueOf(-1), Float.valueOf(0));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testMapConstructorHighIndex() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        map.put(Integer.valueOf(1), Float.valueOf(0));
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
+        assertEquals("index out of bounds", e.getMessage());
+    }
+
+    @Test
+    void testMapConstructorNegativeDimensions() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, -1));
+        assertEquals("negative dimensions", e.getMessage());
     }
 
     @Test
@@ -111,52 +161,17 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testFloatListConstructor() {
-        Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
-        PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
-        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
-    }
-
-    @Test
-    void testDoubleListConstructor() {
-        Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
-        PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
-        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
-    }
-
-    @Test
-    void testMapConstructor() {
-        Map<Integer, Float> map = new HashMap<Integer, Float>();
-        map.put(Integer.valueOf(2), Float.valueOf(2));
-        map.put(Integer.valueOf(4), Float.valueOf(3));
-        map.put(Integer.valueOf(0), Float.valueOf(1));
-        map.put(Integer.valueOf(3), Float.valueOf(0));
-        PGsparsevec vec = new PGsparsevec(map, 6);
+    void testSetValue() throws SQLException {
+        PGsparsevec vec = new PGsparsevec();
+        vec.setValue("{1:1.0,3:2.0,5:3.0}/6");
         assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
-        assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
     }
 
     @Test
-    void testMapConstructorLowIndex() {
-        Map<Integer, Float> map = new HashMap<Integer, Float>();
-        map.put(Integer.valueOf(-1), Float.valueOf(0));
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
-        assertEquals("index out of bounds", e.getMessage());
-    }
-
-    @Test
-    void testMapConstructorHighIndex() {
-        Map<Integer, Float> map = new HashMap<Integer, Float>();
-        map.put(Integer.valueOf(1), Float.valueOf(0));
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, 1));
-        assertEquals("index out of bounds", e.getMessage());
-    }
-
-    @Test
-    void testMapConstructorNegativeDimensions() {
-        Map<Integer, Float> map = new HashMap<Integer, Float>();
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> new PGsparsevec(map, -1));
-        assertEquals("negative dimensions", e.getMessage());
+    void testSetValueNull() throws SQLException {
+        PGsparsevec vec = new PGsparsevec();
+        vec.setValue(null);
+        assertNull(vec.getValue());
     }
 
     @Test
@@ -166,21 +181,9 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testGetDimensions() {
+    void testLengthInBytes() {
         PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
-        assertEquals(6, vec.getDimensions());
-    }
-
-    @Test
-    void testGetIndices() {
-        PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
-        assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
-    }
-
-    @Test
-    void testGetValues() {
-        PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
-        assertArrayEquals(new float[] {1, 2, 3}, vec.getValues());
+        assertEquals(36, vec.lengthInBytes());
     }
 
     @Test
@@ -320,5 +323,33 @@ public class PGsparsevecTest {
         PGsparsevec vec = new PGsparsevec(new float[] {});
         byte[] bytes = new byte[12];
         assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.toBytes(bytes, -1));
+    }
+
+    @Test
+    void testToArray() {
+        Map<Integer, Float> map = new HashMap<Integer, Float>();
+        map.put(Integer.valueOf(0), Float.valueOf(1));
+        map.put(Integer.valueOf(2), Float.valueOf(2));
+        map.put(Integer.valueOf(4), Float.valueOf(3));
+        PGsparsevec vec = new PGsparsevec(map, 6);
+        assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
+    }
+
+    @Test
+    void testGetDimensions() {
+        PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
+        assertEquals(6, vec.getDimensions());
+    }
+
+    @Test
+    void testGetIndices() {
+        PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
+        assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
+    }
+
+    @Test
+    void testGetValues() {
+        PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
+        assertArrayEquals(new float[] {1, 2, 3}, vec.getValues());
     }
 }
