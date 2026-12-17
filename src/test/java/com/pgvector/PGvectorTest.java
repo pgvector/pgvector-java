@@ -87,6 +87,16 @@ public class PGvectorTest {
     }
 
     @Test
+    void testSetByteValueNegativeDimensions() {
+        PGvector vec = new PGvector();
+        ByteBuffer buffer = ByteBuffer.allocate(4);
+        buffer.putShort((short) -1);
+        buffer.putShort((short) 0);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative dimensions", e.getMessage());
+    }
+
+    @Test
     void testSetByteValueNonZeroUnused() {
         PGvector vec = new PGvector();
         ByteBuffer buffer = ByteBuffer.allocate(4);

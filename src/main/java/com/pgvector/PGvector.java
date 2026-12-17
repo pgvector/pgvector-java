@@ -107,6 +107,9 @@ public class PGvector extends PGobject implements PGBinaryObject, Serializable, 
      */
     public void setByteValue(byte[] value, int offset) throws SQLException {
         int dim = ByteConverter.int2(value, offset);
+        if (dim < 0) {
+            throw new SQLException("negative dimensions");
+        }
 
         int unused = ByteConverter.int2(value, offset + 2);
         if (unused != 0) {
