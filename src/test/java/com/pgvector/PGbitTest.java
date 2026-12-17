@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PGbitTest {
@@ -19,11 +20,17 @@ public class PGbitTest {
         assertArrayEquals(new boolean[] {false, true, false, true, false, false, false, false, true}, vec.toArray());
     }
 
-    void testEmptyArrayConstructor() {
+    void testArrayConstructorEmpty() {
         PGbit vec = new PGbit(new boolean[] {});
         assertEquals(0, vec.length());
         assertArrayEquals(new byte[] {}, vec.toByteArray());
         assertArrayEquals(new boolean[] {}, vec.toArray());
+    }
+
+    void testByteArrayConstructor() {
+        PGbit vec = new PGbit(new byte[] {(byte) 0b10101010});
+        assertEquals(8, vec.length());
+        assertArrayEquals(new boolean[] {true, false, true, false, true, false, true, false}, vec.toArray());
     }
 
     @Test
@@ -41,9 +48,29 @@ public class PGbitTest {
     }
 
     @Test
+    void testSetValue() throws SQLException {
+        PGbit vec = new PGbit();
+        vec.setValue("010100001");
+        assertArrayEquals(new boolean[] {false, true, false, true, false, false, false, false, true}, vec.toArray());
+    }
+
+    @Test
+    void testSetValueNull() throws SQLException {
+        PGbit vec = new PGbit();
+        vec.setValue(null);
+        assertNull(vec.getValue());
+    }
+
+    @Test
     void testGetValue() {
         PGbit vec = new PGbit(new boolean[] {false, true, false, true, false, false, false, false, true});
         assertEquals("010100001", vec.getValue());
+    }
+
+    @Test
+    void testLengthInBytes() throws SQLException {
+        PGbit vec = new PGbit("010100001");
+        assertEquals(6, vec.lengthInBytes());
     }
 
     @Test
