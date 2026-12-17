@@ -35,12 +35,24 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testMapConstructor() {
+    void testFloatMapConstructor() {
         Map<Integer, Float> map = new HashMap<Integer, Float>();
         map.put(Integer.valueOf(2), Float.valueOf(2));
         map.put(Integer.valueOf(4), Float.valueOf(3));
         map.put(Integer.valueOf(0), Float.valueOf(1));
         map.put(Integer.valueOf(3), Float.valueOf(0));
+        PGsparsevec vec = new PGsparsevec(map, 6);
+        assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
+        assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
+    }
+
+    @Test
+    void testDoubleMapConstructor() {
+        Map<Integer, Double> map = new HashMap<Integer, Double>();
+        map.put(Integer.valueOf(2), Double.valueOf(2));
+        map.put(Integer.valueOf(4), Double.valueOf(3));
+        map.put(Integer.valueOf(0), Double.valueOf(1));
+        map.put(Integer.valueOf(3), Double.valueOf(0));
         PGsparsevec vec = new PGsparsevec(map, 6);
         assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
         assertArrayEquals(new int[] {0, 2, 4}, vec.getIndices());
