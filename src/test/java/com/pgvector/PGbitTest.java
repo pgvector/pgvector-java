@@ -112,4 +112,22 @@ public class PGbitTest {
         ByteBuffer buffer = ByteBuffer.allocate(0);
         assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
     }
+
+    @Test
+    void testLength() throws SQLException {
+        PGbit vec = new PGbit("101");
+        assertEquals(3, vec.length());
+    }
+
+    @Test
+    void testToByteArray() throws SQLException {
+        PGbit vec = new PGbit("101");
+        assertArrayEquals(new byte[] {(byte) 0b10100000}, vec.toByteArray());
+    }
+
+    @Test
+    void testToArray() throws SQLException {
+        PGbit vec = new PGbit("101");
+        assertArrayEquals(new boolean[] {true, false, true}, vec.toArray());
+    }
 }
