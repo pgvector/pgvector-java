@@ -261,8 +261,10 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             return;
         }
 
-        // server will error on overflow due to unconsumed buffer
-        // could set to Integer.MAX_VALUE for friendlier error message
+        if (indices.length > Integer.MAX_VALUE) {
+            throw new RuntimeException("too many elements");
+        }
+
         ByteConverter.int4(bytes, offset, dimensions);
         ByteConverter.int4(bytes, offset + 4, indices.length);
         ByteConverter.int4(bytes, offset + 8, 0);

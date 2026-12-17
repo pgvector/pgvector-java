@@ -307,4 +307,18 @@ public class PGsparsevecTest {
         ByteBuffer buffer = ByteBuffer.allocate(0);
         assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
     }
+
+    @Test
+    void testToBytesEmptyBuffer() {
+        PGsparsevec vec = new PGsparsevec(new float[] {});
+        byte[] bytes = new byte[0];
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.toBytes(bytes, 0));
+    }
+
+    @Test
+    void testToBytesNegativeOffset() {
+        PGsparsevec vec = new PGsparsevec(new float[] {});
+        byte[] bytes = new byte[12];
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.toBytes(bytes, -1));
+    }
 }

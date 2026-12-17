@@ -135,4 +135,27 @@ public class PGvectorTest {
         ByteBuffer buffer = ByteBuffer.allocate(0);
         assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
     }
+
+    @Test
+    void testToBytesHighDimensions() {
+        float[] arr = new float[32768];
+        PGvector vec = new PGvector(arr);
+        byte[] bytes = new byte[0];
+        RuntimeException e = assertThrows(RuntimeException.class, () -> vec.toBytes(bytes, 0));
+        assertEquals("too many dimensions", e.getMessage());
+    }
+
+    @Test
+    void testToBytesEmptyBuffer() {
+        PGvector vec = new PGvector(new float[] {1, 2, 3});
+        byte[] bytes = new byte[0];
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.toBytes(bytes, 0));
+    }
+
+    @Test
+    void testToBytesNegativeOffset() {
+        PGvector vec = new PGvector(new float[] {1, 2, 3});
+        byte[] bytes = new byte[16];
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.toBytes(bytes, -1));
+    }
 }
