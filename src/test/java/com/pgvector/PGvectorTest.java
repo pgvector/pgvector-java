@@ -8,12 +8,27 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PGvectorTest {
     @Test
     void testArrayConstructor() {
         PGvector vec = new PGvector(new float[] {1, 2, 3});
+        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
+    }
+
+    @Test
+    void testFloatListConstructor() {
+        Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
+        PGvector vec = new PGvector(Arrays.asList(a));
+        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
+    }
+
+    @Test
+    void testDoubleListConstructor() {
+        Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
+        PGvector vec = new PGvector(Arrays.asList(a));
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 
@@ -53,23 +68,29 @@ public class PGvectorTest {
     }
 
     @Test
-    void testFloatListConstructor() {
-        Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
-        PGvector vec = new PGvector(Arrays.asList(a));
+    void testSetValue() throws SQLException {
+        PGvector vec = new PGvector();
+        vec.setValue("[1.0,2.0,3.0]");
         assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 
     @Test
-    void testDoubleListConstructor() {
-        Double[] a = new Double[] {Double.valueOf(1), Double.valueOf(2), Double.valueOf(3)};
-        PGvector vec = new PGvector(Arrays.asList(a));
-        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
+    void testSetValueNull() throws SQLException {
+        PGvector vec = new PGvector();
+        vec.setValue(null);
+        assertNull(vec.getValue());
     }
 
     @Test
     void testGetValue() {
         PGvector vec = new PGvector(new float[] {1, 2, 3});
         assertEquals("[1.0,2.0,3.0]", vec.getValue());
+    }
+
+    @Test
+    void testLengthInBytes() {
+        PGvector vec = new PGvector(new float[] {1, 2, 3});
+        assertEquals(16, vec.lengthInBytes());
     }
 
     @Test
@@ -157,5 +178,11 @@ public class PGvectorTest {
         PGvector vec = new PGvector(new float[] {1, 2, 3});
         byte[] bytes = new byte[16];
         assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.toBytes(bytes, -1));
+    }
+
+    @Test
+    void testToArray() throws SQLException {
+        PGvector vec = new PGvector("[1,2,3]");
+        assertArrayEquals(new float[] {1, 2, 3}, vec.toArray());
     }
 }
