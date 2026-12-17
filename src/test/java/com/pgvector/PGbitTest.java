@@ -35,6 +35,12 @@ public class PGbitTest {
     }
 
     @Test
+    void testStringConstructorNonBinary() throws SQLException {
+        SQLException e = assertThrows(SQLException.class, () -> new PGbit("2"));
+        assertEquals("invalid bit", e.getMessage());
+    }
+
+    @Test
     void testGetValue() {
         PGbit vec = new PGbit(new boolean[] {false, true, false, true, false, false, false, false, true});
         assertEquals("010100001", vec.getValue());

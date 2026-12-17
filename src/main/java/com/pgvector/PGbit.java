@@ -72,7 +72,11 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
             int length = s.length();
             byte[] data = new byte[(length + 7) / 8];
             for (int i = 0; i < length; i++) {
-                data[i / 8] |= (s.charAt(i) != '0' ? 1 : 0) << (7 - (i % 8));
+                char v = s.charAt(i);
+                if (v != '0' && v != '1') {
+                    throw new SQLException("invalid bit");
+                }
+                data[i / 8] |= (v != '0' ? 1 : 0) << (7 - (i % 8));
             }
             this.length = length;
             this.data = data;
