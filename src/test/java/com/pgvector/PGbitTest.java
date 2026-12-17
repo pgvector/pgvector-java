@@ -1,5 +1,6 @@
 package com.pgvector;
 
+import java.nio.ByteBuffer;
 import java.sql.SQLException;
 import java.util.Arrays;
 import com.pgvector.PGbit;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class PGbitTest {
     @Test
@@ -36,5 +38,45 @@ public class PGbitTest {
     void testGetValue() {
         PGbit vec = new PGbit(new boolean[] {false, true, false, true, false, false, false, false, true});
         assertEquals("010100001", vec.getValue());
+    }
+
+    @Test
+    void testSetByteValue() throws SQLException {
+        PGbit vec = new PGbit();
+        ByteBuffer buffer = ByteBuffer.allocate(9);
+        buffer.putInt(-1);
+        buffer.putInt(3);
+        buffer.put((byte) (5 << 5));
+        vec.setByteValue(buffer.array(), 4);
+        assertArrayEquals(new boolean[] {true, false, true}, vec.toArray());
+    }
+
+    @Test
+    void testSetByteValueNoData() {
+        PGbit vec = new PGbit();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 0));
+    }
+
+    @Test
+    void testSetByteValueMissingData() {
+        PGbit vec = new PGbit();
+        ByteBuffer buffer = ByteBuffer.allocate(4);
+        buffer.putInt(1);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 0));
+    }
+
+    @Test
+    void testSetByteValueNegativeOffset() {
+        PGbit vec = new PGbit();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), -1));
+    }
+
+    @Test
+    void testSetByteValueHighOffset() {
+        PGbit vec = new PGbit();
+        ByteBuffer buffer = ByteBuffer.allocate(0);
+        assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
     }
 }
