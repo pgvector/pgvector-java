@@ -1,5 +1,6 @@
 package com.pgvector;
 
+import java.nio.ByteBuffer;
 import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -180,5 +181,34 @@ public class PGsparsevecTest {
     void testGetValues() {
         PGsparsevec vec = new PGsparsevec(new float[] {1, 0, 2, 0, 3, 0});
         assertArrayEquals(new float[] {1, 2, 3}, vec.getValues());
+    }
+
+    @Test
+    void testSetByteValue() throws SQLException {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(40);
+        buffer.putInt(-1);
+        buffer.putInt(6);
+        buffer.putInt(3);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        buffer.putInt(2);
+        buffer.putInt(4);
+        buffer.putFloat(1);
+        buffer.putFloat(2);
+        buffer.putFloat(3);
+        vec.setByteValue(buffer.array(), 4);
+        assertArrayEquals(new float[] {1, 0, 2, 0, 3, 0}, vec.toArray());
+    }
+
+    @Test
+    void testSetByteValueNonZeroUnused() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        buffer.putInt(1);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("expected unused to be 0", e.getMessage());
     }
 }
