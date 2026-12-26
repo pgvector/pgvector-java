@@ -63,6 +63,11 @@ public class PGvectorTest {
     }
 
     @Test
+    void testStringConstructorTrailingComma() {
+        assertThrows(NumberFormatException.class, () -> new PGvector("[1,2,]"));
+    }
+
+    @Test
     void testStringConstructorNonNumber() {
         assertThrows(NumberFormatException.class, () -> new PGvector("[a]"));
     }

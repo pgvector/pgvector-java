@@ -62,6 +62,11 @@ public class PGhalfvecTest {
     }
 
     @Test
+    void testStringConstructorTrailingComma() {
+        assertThrows(NumberFormatException.class, () -> new PGhalfvec("[1,2,]"));
+    }
+
+    @Test
     void testStringConstructorNonNumber() {
         assertThrows(NumberFormatException.class, () -> new PGhalfvec("[a]"));
     }
