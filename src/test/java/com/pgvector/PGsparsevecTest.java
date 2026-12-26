@@ -118,6 +118,11 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testStringConstructorTrailingComma() {
+        assertThrows(SQLException.class, () -> new PGsparsevec("{1:1,2:2,}/3"));
+    }
+
+    @Test
     void testStringConstructorNoIndex() {
         assertThrows(NumberFormatException.class, () -> new PGsparsevec("{:1}/1"));
     }
