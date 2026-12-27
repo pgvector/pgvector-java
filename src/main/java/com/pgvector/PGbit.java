@@ -110,9 +110,17 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      */
     public void setByteValue(byte[] value, int offset) throws SQLException {
         int length = ByteConverter.int4(value, offset);
-        byte[] data = new byte[(length + 7) / 8];
+        if (length < 0) {
+            throw new SQLException("negative length");
+        }
+
+        byte[] data = new byte[(int) ((length + 7L) / 8)];
         for (int i = 0; i < data.length; i++) {
             data[i] = value[offset + 4 + i];
+        }
+        // PostgreSQL clears unused low bits in the last byte.
+        if (length % 8 != 0) {
+            data[data.length - 1] &= 0xff << (8 - length % 8);
         }
         this.length = length;
         this.data = data;

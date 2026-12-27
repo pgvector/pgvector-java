@@ -85,6 +85,24 @@ public class PGbitTest {
     }
 
     @Test
+    void testSetByteValueUnusedBits() throws SQLException {
+        PGbit vec = new PGbit();
+        byte[] input = {0, 0, 0, 0, 9, 0x50, (byte) 0xff};
+        vec.setByteValue(input, 1);
+        assertEquals("010100001", vec.getValue());
+        assertArrayEquals(new byte[] {0x50, (byte) 0x80}, vec.toByteArray());
+        assertEquals((byte) 0xff, input[6]);
+    }
+
+    @Test
+    void testSetByteValueNegativeLength() throws SQLException {
+        PGbit vec = new PGbit("101");
+        byte[] input = ByteBuffer.allocate(4).putInt(-1).array();
+        assertThrows(SQLException.class, () -> vec.setByteValue(input, 0));
+        assertEquals("101", vec.getValue());
+    }
+
+    @Test
     void testSetByteValueNoData() {
         PGbit vec = new PGbit();
         ByteBuffer buffer = ByteBuffer.allocate(0);
