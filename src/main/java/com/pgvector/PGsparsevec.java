@@ -35,6 +35,9 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      */
     public PGsparsevec(float[] v) {
         this();
+        if (v == null) {
+            return;
+        }
 
         int nnz = 0;
         for (int i = 0; i < v.length; i++) {

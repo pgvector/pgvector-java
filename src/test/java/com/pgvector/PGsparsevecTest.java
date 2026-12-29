@@ -21,6 +21,14 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testArrayConstructorNull() {
+        PGsparsevec vec = new PGsparsevec((float[]) null);
+        assertNull(vec.toArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
+    }
+
+    @Test
     void testListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
