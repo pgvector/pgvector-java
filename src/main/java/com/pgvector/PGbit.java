@@ -32,6 +32,10 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      */
     public PGbit(boolean[] v) {
         this();
+        if (v == null) {
+            return;
+        }
+
         length = v.length;
         data = new byte[(length + 7) / 8];
         for (int i = 0; i < length; i++) {
@@ -46,6 +50,10 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      */
     public PGbit(byte[] v) {
         this();
+        if (v == null) {
+            return;
+        }
+
         length = Math.multiplyExact(v.length, 8);
         data = v;
     }
@@ -156,6 +164,10 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      * @return an array
      */
     public boolean[] toArray() {
+        if (data == null) {
+            return null;
+        }
+
         boolean[] bits = new boolean[length];
         for (int i = 0; i < length; i++) {
             bits[i] = ((data[i / 8] >> (7 - (i % 8))) & 1) == 1;

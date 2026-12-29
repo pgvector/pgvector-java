@@ -27,10 +27,28 @@ public class PGbitTest {
         assertArrayEquals(new boolean[] {}, vec.toArray());
     }
 
+    @Test
+    void testArrayConstructorNull() {
+        PGbit vec = new PGbit((boolean[]) null);
+        assertNull(vec.toArray());
+        assertNull(vec.toByteArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
+    }
+
     void testByteArrayConstructor() {
         PGbit vec = new PGbit(new byte[] {(byte) 0b10101010});
         assertEquals(8, vec.length());
         assertArrayEquals(new boolean[] {true, false, true, false, true, false, true, false}, vec.toArray());
+    }
+
+    @Test
+    void testByteArrayConstructorNull() {
+        PGbit vec = new PGbit((byte[]) null);
+        assertNull(vec.toArray());
+        assertNull(vec.toByteArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
     }
 
     @Test
