@@ -114,22 +114,24 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
             throw new IllegalArgumentException("negative dimensions");
         }
 
+        if (map == null) {
+            return;
+        }
+
         ArrayList<Map.Entry<Integer, T>> elements = new ArrayList<Map.Entry<Integer, T>>();
 
-        if (!Objects.isNull(map)) {
-            for (Map.Entry<Integer, T> e : map.entrySet()) {
-                int index = e.getKey().intValue();
-                if (index < 0 || index >= dimensions) {
-                    throw new IllegalArgumentException("index out of bounds");
-                }
-
-                if (e.getValue().floatValue() != 0) {
-                    elements.add(e);
-                }
+        for (Map.Entry<Integer, T> e : map.entrySet()) {
+            int index = e.getKey().intValue();
+            if (index < 0 || index >= dimensions) {
+                throw new IllegalArgumentException("index out of bounds");
             }
 
-            elements.sort((a, b) -> Integer.compare(a.getKey(), b.getKey()));
+            if (e.getValue().floatValue() != 0) {
+                elements.add(e);
+            }
         }
+
+        elements.sort((a, b) -> Integer.compare(a.getKey(), b.getKey()));
 
         int nnz = elements.size();
         indices = new int[nnz];

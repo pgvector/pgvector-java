@@ -55,6 +55,22 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testMapConstructorNull() {
+        PGsparsevec vec = new PGsparsevec(null, 3);
+        assertNull(vec.toArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
+    }
+
+    @Test
+    void testMapConstructorEmpty() {
+        PGsparsevec vec = new PGsparsevec(new HashMap<Integer, Float>(), 3);
+        assertArrayEquals(new float[] {0, 0, 0}, vec.toArray());
+        assertEquals("{}/3", vec.getValue());
+        assertEquals(12, vec.lengthInBytes());
+    }
+
+    @Test
     void testMapConstructorDouble() {
         Map<Integer, Double> map = new HashMap<Integer, Double>();
         map.put(Integer.valueOf(2), Double.valueOf(2));
