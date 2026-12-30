@@ -230,6 +230,17 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testSetByteValueNegativeElementCount() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(3);
+        buffer.putInt(-1);
+        buffer.putInt(0);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative number of elements", e.getMessage());
+    }
+
+    @Test
     void testSetByteValueNonZeroUnused() {
         PGsparsevec vec = new PGsparsevec();
         ByteBuffer buffer = ByteBuffer.allocate(12);
