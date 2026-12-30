@@ -230,7 +230,18 @@ public class PGsparsevecTest {
     }
 
     @Test
-    void testSetByteValueNegativeElementCount() {
+    void testSetByteValueNegativeDimensions() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(-1);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative dimensions", e.getMessage());
+    }
+
+    @Test
+    void testSetByteValueNegativeNnz() {
         PGsparsevec vec = new PGsparsevec();
         ByteBuffer buffer = ByteBuffer.allocate(12);
         buffer.putInt(3);
@@ -249,17 +260,6 @@ public class PGsparsevecTest {
         buffer.putInt(1);
         SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
         assertEquals("expected unused to be 0", e.getMessage());
-    }
-
-    @Test
-    void testSetByteValueNegativeDimensions() {
-        PGsparsevec vec = new PGsparsevec();
-        ByteBuffer buffer = ByteBuffer.allocate(12);
-        buffer.putInt(-1);
-        buffer.putInt(0);
-        buffer.putInt(0);
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
-        assertEquals("negative dimensions", e.getMessage());
     }
 
     @Test

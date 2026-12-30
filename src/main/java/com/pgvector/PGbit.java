@@ -118,6 +118,10 @@ public class PGbit extends PGobject implements PGBinaryObject, Serializable, Clo
      */
     public void setByteValue(byte[] value, int offset) throws SQLException {
         int length = ByteConverter.int4(value, offset);
+        if (length < 0) {
+            throw new SQLException("negative length");
+        }
+
         byte[] data = new byte[(length + 7) / 8];
         for (int i = 0; i < data.length; i++) {
             data[i] = value[offset + 4 + i];
