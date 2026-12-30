@@ -132,6 +132,15 @@ public class PGbitTest {
     }
 
     @Test
+    void testSetByteValueNegativeLength() {
+        PGbit vec = new PGbit();
+        ByteBuffer buffer = ByteBuffer.allocate(4);
+        buffer.putInt(-1);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative length", e.getMessage());
+    }
+
+    @Test
     void testToBytes() {
         PGbit vec = new PGbit(new boolean[] {true, false, true});
         byte[] bytes = new byte[9];
