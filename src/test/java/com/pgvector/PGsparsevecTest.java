@@ -21,6 +21,14 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testArrayConstructorNull() {
+        PGsparsevec vec = new PGsparsevec((float[]) null);
+        assertNull(vec.toArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
+    }
+
+    @Test
     void testListConstructor() {
         Float[] a = new Float[] {Float.valueOf(1), Float.valueOf(2), Float.valueOf(3)};
         PGsparsevec vec = new PGsparsevec(Arrays.asList(a));
@@ -222,6 +230,28 @@ public class PGsparsevecTest {
     }
 
     @Test
+    void testSetByteValueNegativeDimensions() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(-1);
+        buffer.putInt(0);
+        buffer.putInt(0);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative dimensions", e.getMessage());
+    }
+
+    @Test
+    void testSetByteValueNegativeNnz() {
+        PGsparsevec vec = new PGsparsevec();
+        ByteBuffer buffer = ByteBuffer.allocate(12);
+        buffer.putInt(3);
+        buffer.putInt(-1);
+        buffer.putInt(0);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative number of elements", e.getMessage());
+    }
+
+    @Test
     void testSetByteValueNonZeroUnused() {
         PGsparsevec vec = new PGsparsevec();
         ByteBuffer buffer = ByteBuffer.allocate(12);
@@ -230,17 +260,6 @@ public class PGsparsevecTest {
         buffer.putInt(1);
         SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
         assertEquals("expected unused to be 0", e.getMessage());
-    }
-
-    @Test
-    void testSetByteValueNegativeDimensions() {
-        PGsparsevec vec = new PGsparsevec();
-        ByteBuffer buffer = ByteBuffer.allocate(12);
-        buffer.putInt(-1);
-        buffer.putInt(0);
-        buffer.putInt(0);
-        IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> vec.setByteValue(buffer.array(), 0));
-        assertEquals("negative dimensions", e.getMessage());
     }
 
     @Test

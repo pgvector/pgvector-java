@@ -35,6 +35,9 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      */
     public PGsparsevec(float[] v) {
         this();
+        if (v == null) {
+            return;
+        }
 
         int nnz = 0;
         for (int i = 0; i < v.length; i++) {
@@ -229,7 +232,14 @@ public class PGsparsevec extends PGobject implements PGBinaryObject, Serializabl
      */
     public void setByteValue(byte[] value, int offset) throws SQLException {
         int dimensions = ByteConverter.int4(value, offset);
+        if (dimensions < 0) {
+            throw new SQLException("negative dimensions");
+        }
+
         int nnz = ByteConverter.int4(value, offset + 4);
+        if (nnz < 0) {
+            throw new SQLException("negative number of elements");
+        }
 
         int unused = ByteConverter.int4(value, offset + 8);
         if (unused != 0) {

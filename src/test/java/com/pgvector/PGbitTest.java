@@ -27,10 +27,28 @@ public class PGbitTest {
         assertArrayEquals(new boolean[] {}, vec.toArray());
     }
 
+    @Test
+    void testArrayConstructorNull() {
+        PGbit vec = new PGbit((boolean[]) null);
+        assertNull(vec.toArray());
+        assertNull(vec.toByteArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
+    }
+
     void testByteArrayConstructor() {
         PGbit vec = new PGbit(new byte[] {(byte) 0b10101010});
         assertEquals(8, vec.length());
         assertArrayEquals(new boolean[] {true, false, true, false, true, false, true, false}, vec.toArray());
+    }
+
+    @Test
+    void testByteArrayConstructorNull() {
+        PGbit vec = new PGbit((byte[]) null);
+        assertNull(vec.toArray());
+        assertNull(vec.toByteArray());
+        assertNull(vec.getValue());
+        assertEquals(0, vec.lengthInBytes());
     }
 
     @Test
@@ -95,14 +113,6 @@ public class PGbitTest {
     }
 
     @Test
-    void testSetByteValueNegativeLength() throws SQLException {
-        PGbit vec = new PGbit("101");
-        byte[] input = ByteBuffer.allocate(4).putInt(-1).array();
-        assertThrows(SQLException.class, () -> vec.setByteValue(input, 0));
-        assertEquals("101", vec.getValue());
-    }
-
-    @Test
     void testSetByteValueNoData() {
         PGbit vec = new PGbit();
         ByteBuffer buffer = ByteBuffer.allocate(0);
@@ -129,6 +139,16 @@ public class PGbitTest {
         PGbit vec = new PGbit();
         ByteBuffer buffer = ByteBuffer.allocate(0);
         assertThrows(ArrayIndexOutOfBoundsException.class, () -> vec.setByteValue(buffer.array(), 1));
+    }
+
+    @Test
+    void testSetByteValueNegativeLength() throws SQLException {
+        PGbit vec = new PGbit("101");
+        ByteBuffer buffer = ByteBuffer.allocate(4);
+        buffer.putInt(-1);
+        SQLException e = assertThrows(SQLException.class, () -> vec.setByteValue(buffer.array(), 0));
+        assertEquals("negative length", e.getMessage());
+        assertEquals("101", vec.getValue());
     }
 
     @Test
